@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 1 - Vòng lặp for</title>
+</head>
+
+<body>
+    <h2>Kết quả vòng lặp for</h2>
+    <div id="result"></div>
+
+    <script>
+        let text = "";
+
+        // Theo hướng dẫn: i chạy từ 0 đến < 5 (nếu muốn hiển thị cả 5 thì đổi thành i <= 5)
+        for (let i = 0; i < 5; i++) {
+            text += `The number is ${i}<br>`;
+        }
+
+        document.getElementById("result").innerHTML = text;
+    </script>
+</body>
+
+</html>

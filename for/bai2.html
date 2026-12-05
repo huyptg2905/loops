@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 2 - Tính tổng từ 1 đến N</title>
+</head>
+
+<body>
+    <h2>Tính tổng các số từ 1 đến N</h2>
+    <button type="button" onclick="calculateSum()">Nhập số và tính tổng</button>
+    <p id="output"></p>
+
+    <script>
+        function calculateSum() {
+            const rawInput = prompt("Enter your number:");
+            const num = Number(rawInput);
+
+            if (rawInput === null || rawInput.trim() === "" || Number.isNaN(num) || num <= 0) {
+                alert("Vui lòng nhập một số lớn hơn 0!");
+                return;
+            }
+
+            const limit = Math.floor(num);
+            let total = 0;
+
+            for (let i = 1; i <= limit; i += 1) {
+                total += i;
+            }
+
+            alert(`Tổng từ 1 đến ${limit} là: ${total}`);
+            document.getElementById("output").textContent = `Tổng từ 1 đến ${limit} là: ${total}`;
+        }
+
+        calculateSum();
+    </script>
+</body>
+
+</html>

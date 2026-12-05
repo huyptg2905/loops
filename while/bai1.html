@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>While Bài 1 - Tính tổng đến khi nhập -1</title>
+</head>
+
+<body>
+    <h2>Tính tổng các số nhập vào (dừng khi nhập -1)</h2>
+    <button type="button" onclick="runSumUntilMinusOne()">Bắt đầu nhập</button>
+    <p id="result"></p>
+
+    <script>
+        function runSumUntilMinusOne() {
+            let total = 0;
+            let input = prompt("Enter a number (-1 to stop):");
+
+            while (input !== null && Number(input) !== -1) {
+                const num = Number(input);
+
+                if (!Number.isNaN(num)) {
+                    alert(`Bạn vừa nhập: ${num}`);
+                    total += num;
+                } else {
+                    alert("Giá trị không phải số hợp lệ, bỏ qua số này.");
+                }
+
+                input = prompt("Enter a number (-1 to stop):");
+            }
+
+            alert(`Tổng các số đã nhập là: ${total}`);
+            document.getElementById("result").textContent = `Tổng các số đã nhập là: ${total}`;
+        }
+
+        runSumUntilMinusOne();
+    </script>
+</body>
+
+</html>

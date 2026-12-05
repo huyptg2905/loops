@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiển thị các số nguyên tố đầu tiên</title>
+</head>
+
+<body>
+
+    <h2>Danh sách các số nguyên tố đầu tiên:</h2>
+    <p id="ket-qua"></p>
+
+    <script>
+        let numbers = parseInt(prompt("Nhập số lượng số nguyên tố cần in:"));
+
+        if (isNaN(numbers) || numbers <= 0) {
+            document.getElementById("ket-qua").innerHTML = "Vui lòng nhập một số nguyên dương lớn hơn 0.";
+        } else {
+            let count = 0;
+            let N = 2;
+
+            let danhSachSNT = [];
+
+            while (count < numbers) {
+                let laSoNguyenTo = true;
+                for (let i = 2; i <= Math.sqrt(N); i++) {
+                    if (N % i === 0) {
+                        laSoNguyenTo = false;
+                        break;
+                    }
+                }
+
+                if (laSoNguyenTo) {
+                    danhSachSNT.push(N);
+                    count++;
+                }
+
+                N++;
+            }
+
+            document.getElementById("ket-qua").innerHTML =
+                `<strong>${numbers}</strong> số nguyên tố đầu tiên là: ${danhSachSNT.join(", ")}`;
+        }
+    </script>
+
+</body>
+
+</html>
